@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>邀约</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="page-title">
+            <button class="back" onclick="location.href='index.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+            </button>
+            邀约
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="sent">我发起</div>
+            <div class="tab" data-tab="received">我收到</div>
+        </div>
+
+        <div class="page-content">
+            <div id="sentList" class="invitation-list" style="padding: 20px;">
+                <div class="invitation-card">
+                    <div class="invitation-header">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="avatar" alt="头像">
+                        <span class="invitation-title">与知性美女的咖啡邀约</span>
+                        <span class="status-badge status-pending">待确认</span>
+                    </div>
+                    <div class="invitation-details">
+                        <span>邀约类型：喝咖啡</span>
+                        <span>时间：2024年3月20日 15:00</span>
+                        <span>地点：星巴克（南山店）</span>
+                    </div>
+                    <div class="invitation-actions">
+                        <button class="btn btn-ghost" style="flex:1;padding:10px;">查看详情</button>
+                        <button class="btn btn-outline" style="flex:1;padding:10px;">取消邀约</button>
+                    </div>
+                </div>
+
+                <div class="invitation-card">
+                    <div class="invitation-header">
+                        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100" class="avatar" alt="头像">
+                        <span class="invitation-title">与甜美可人的电影邀约</span>
+                        <span class="status-badge status-agreed">已同意</span>
+                    </div>
+                    <div class="invitation-details">
+                        <span>邀约类型：看电影</span>
+                        <span>时间：2024年3月18日 19:30</span>
+                        <span>地点：万达影城</span>
+                    </div>
+                    <div class="invitation-actions">
+                        <button class="btn btn-ghost" style="flex:1;padding:10px;">查看详情</button>
+                    </div>
+                </div>
+
+                <div class="invitation-card">
+                    <div class="invitation-header">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" class="avatar" alt="头像">
+                        <span class="invitation-title">与优雅女孩的晚餐邀约</span>
+                        <span class="status-badge status-rejected">已拒绝</span>
+                    </div>
+                    <div class="invitation-details">
+                        <span>邀约类型：吃饭</span>
+                        <span>时间：2024年3月15日 18:30</span>
+                        <span>地点：海底捞（科技园店）</span>
+                    </div>
+                    <div class="invitation-actions">
+                        <button class="btn btn-ghost" style="flex:1;padding:10px;">查看详情</button>
+                    </div>
+                </div>
+
+                <div class="invitation-card">
+                    <div class="invitation-header">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=100" class="avatar" alt="头像">
+                        <span class="invitation-title">与清新自然的运动邀约</span>
+                        <span class="status-badge status-expired">已过期</span>
+                    </div>
+                    <div class="invitation-details">
+                        <span>邀约类型：运动健身</span>
+                        <span>时间：2024年3月10日 10:00</span>
+                        <span>地点：Keep健身工作室</span>
+                    </div>
+                    <div class="invitation-actions">
+                        <button class="btn btn-ghost" style="flex:1;padding:10px;">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="receivedList" class="invitation-list" style="padding: 20px; display: none;">
+                <div class="invitation-card">
+                    <div class="invitation-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="avatar" alt="头像">
+                        <span class="invitation-title">收到温柔帅气的咖啡邀约</span>
+                        <span class="status-badge status-pending">待确认</span>
+                    </div>
+                    <div class="invitation-details">
+                        <span>邀约类型：喝咖啡</span>
+                        <span>时间：2024年3月22日 14:00</span>
+                        <span>地点：瑞幸咖啡（科技园店）</span>
+                    </div>
+                    <div class="invitation-actions">
+                        <button class="btn btn-secondary" style="flex:1;padding:10px;">同意</button>
+                        <button class="btn btn-outline" style="flex:1;padding:10px;">拒绝</button>
+                    </div>
+                </div>
+
+                <div class="invitation-card">
+                    <div class="invitation-header">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" class="avatar" alt="头像">
+                        <span class="invitation-title">收到稳重男士的电影邀约</span>
+                        <span class="status-badge status-agreed">已同意</span>
+                    </div>
+                    <div class="invitation-details">
+                        <span>邀约类型：看电影</span>
+                        <span>时间：2024年3月25日 20:00</span>
+                        <span>地点：CGV影城</span>
+                    </div>
+                    <div class="invitation-actions">
+                        <button class="btn btn-ghost" style="flex:1;padding:10px;">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed-bottom" style="position: relative; margin: 0 auto; max-width: 430px; width: 100%;">
+            <button class="btn btn-primary" style="flex: 1;" onclick="location.href='invite-create.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                发起邀约
+            </button>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="location.href='index.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>首页</span>
+            </div>
+            <div class="nav-item" onclick="location.href='messages.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>消息</span>
+            </div>
+            <div class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span>邀约</span>
+            </div>
+            <div class="nav-item" onclick="location.href='favorites.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>收藏</span>
+            </div>
+            <div class="nav-item" onclick="location.href='my.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const tabName = this.dataset.tab;
+                document.getElementById('sentList').style.display = tabName === 'sent' ? 'block' : 'none';
+                document.getElementById('receivedList').style.display = tabName === 'received' ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

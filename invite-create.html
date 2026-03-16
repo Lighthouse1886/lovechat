@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>发起邀约</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="page-title">
+            <button class="back" onclick="location.href='invitation.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+            </button>
+            发起邀约
+        </div>
+
+        <div class="form-section page-content">
+            <div class="form-card">
+                <div class="form-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    邀约对象
+                </div>
+                <div style="display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="avatar" alt="头像" style="width: 50px; height: 50px;">
+                    <div>
+                        <div style="font-size: 15px; font-weight: 500; color: var(--text-dark);">知性美女</div>
+                        <div style="font-size: 12px; color: var(--text-gray);">26岁 · 硕士</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    邀约类型
+                </div>
+                <div class="type-options">
+                    <div class="type-option active" onclick="selectType(this)">吃饭</div>
+                    <div class="type-option" onclick="selectType(this)">喝咖啡</div>
+                    <div class="type-option" onclick="selectType(this)">看电影</div>
+                    <div class="type-option" onclick="selectType(this)">运动</div>
+                    <div class="type-option" onclick="selectType(this)">逛街</div>
+                    <div class="type-option" onclick="selectType(this)">自定义</div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    约会时间
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <input type="date" class="form-input" style="flex: 1;" value="2024-03-20">
+                    <input type="time" class="form-input" style="flex: 1;" value="15:00">
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    约会地点
+                </div>
+                <input type="text" class="form-input" placeholder="请输入约会地点">
+            </div>
+
+            <div class="form-card">
+                <div class="form-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    备注
+                </div>
+                <textarea class="form-input" rows="3" placeholder="想一起聊些什么呢？"></textarea>
+            </div>
+        </div>
+
+        <div class="fixed-bottom">
+            <button class="btn btn-primary" style="flex: 1;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                发送邀约
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function selectType(element) {
+            document.querySelectorAll('.type-option').forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

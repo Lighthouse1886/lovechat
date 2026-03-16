@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>首页 - 推荐列表</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <button class="location-btn" onclick="toggleCitySelector()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span id="currentCity">深圳市</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;">
+                    <polyline points="6 9 12 15 18 9"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-pill active">全部</div>
+            <div class="filter-pill">附近</div>
+            <div class="filter-pill">颜值高</div>
+            <div class="filter-pill">高学历</div>
+            <div class="filter-pill">有房</div>
+            <div class="filter-pill">有车</div>
+            <div class="filter-pill">同龄人</div>
+        </div>
+
+        <div class="profile-list">
+            <div class="profile-card" onclick="location.href='profile.html'">
+                <div class="profile-images" onclick="event.stopPropagation()">
+                    <div class="image-slider" id="slider1">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1496440737103-cd596325d314?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="用户照片">
+                    </div>
+                    <div class="image-overlay"></div>
+                    <div class="image-counter" id="counter1">1/6</div>
+                    <div class="slider-dots" id="dots1">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="auth-badge">
+                        <span class="badge badge-verified">✓ 实名</span>
+                        <span class="badge badge-real">✓ 真人</span>
+                    </div>
+                    <button class="favorite-btn" onclick="toggleFavorite(this, event)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-header">
+                        <span class="profile-name">优雅女孩</span>
+                        <span class="profile-age">28岁</span>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="profile-details">
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            165cm
+                        </span>
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            本科
+                        </span>
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            设计师
+                        </span>
+                    </div>
+                    <div class="profile-distance">距离 2.5km · 在线</div>
+                    <div class="profile-tags">
+                        <span class="tag">温柔稳重</span>
+                        <span class="tag">热爱生活</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary" onclick="event.stopPropagation();location.href='chat.html'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        聊天
+                    </button>
+                    <button class="btn btn-primary" onclick="event.stopPropagation();location.href='invitation.html'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        邀约
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-card" onclick="location.href='profile.html'">
+                <div class="profile-images" onclick="event.stopPropagation()">
+                    <div class="image-slider" id="slider2">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="用户照片">
+                    </div>
+                    <div class="image-overlay"></div>
+                    <div class="image-counter" id="counter2">1/4</div>
+                    <div class="slider-dots" id="dots2">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="auth-badge">
+                        <span class="badge badge-verified">✓ 实名</span>
+                    </div>
+                    <button class="favorite-btn" onclick="toggleFavorite(this, event)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-header">
+                        <span class="profile-name">知性美女</span>
+                        <span class="profile-age">26岁</span>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="profile-details">
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            162cm
+                        </span>
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            硕士
+                        </span>
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            教师
+                        </span>
+                    </div>
+                    <div class="profile-distance">距离 5.2km · 在线</div>
+                    <div class="profile-tags">
+                        <span class="tag">善良真诚</span>
+                        <span class="tag">喜欢旅行</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary" onclick="event.stopPropagation();location.href='chat.html'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        聊天
+                    </button>
+                    <button class="btn btn-primary" onclick="event.stopPropagation();location.href='invitation.html'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        邀约
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-card" onclick="location.href='profile.html'">
+                <div class="profile-images" onclick="event.stopPropagation()">
+                    <div class="image-slider" id="slider3">
+                        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400" alt="用户照片">
+                        <img src="https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=400" alt="用户照片">
+                    </div>
+                    <div class="image-overlay"></div>
+                    <div class="image-counter" id="counter3">1/5</div>
+                    <div class="slider-dots" id="dots3">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="auth-badge">
+                        <span class="badge badge-verified">✓ 实名</span>
+                        <span class="badge badge-real">✓ 真人</span>
+                    </div>
+                    <button class="favorite-btn" onclick="toggleFavorite(this, event)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-header">
+                        <span class="profile-name">甜美可人</span>
+                        <span class="profile-age">25岁</span>
+                    </div>
+                    <div class="profile-details">
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            160cm
+                        </span>
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            本科
+                        </span>
+                        <span class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            会计
+                        </span>
+                    </div>
+                    <div class="profile-distance">距离 8.1km · 2小时前</div>
+                    <div class="profile-tags">
+                        <span class="tag">活泼开朗</span>
+                        <span class="tag">热爱美食</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary" onclick="event.stopPropagation();location.href='chat.html'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        聊天
+                    </button>
+                    <button class="btn btn-primary" onclick="event.stopPropagation();location.href='invitation.html'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        邀约
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="backdrop" id="backdrop" onclick="toggleCitySelector()"></div>
+        <div class="city-selector" id="citySelector">
+            <div class="city-header">
+                <span class="city-title">选择地区</span>
+                <button class="city-close" onclick="toggleCitySelector()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="city-tabs" id="cityTabs">
+                <div class="city-tab active" data-level="province" onclick="switchTab('province')">请选择</div>
+                <div class="city-tab" data-level="city" onclick="switchTab('city')"></div>
+                <div class="city-tab" data-level="district" onclick="switchTab('district')"></div>
+            </div>
+            <div class="city-list" id="cityList">
+                <!-- 省份列表 -->
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>首页</span>
+            </div>
+            <div class="nav-item" onclick="location.href='messages.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>消息</span>
+            </div>
+            <div class="nav-item" onclick="location.href='invitation.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span>邀约</span>
+            </div>
+            <div class="nav-item" onclick="location.href='favorites.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>收藏</span>
+            </div>
+            <div class="nav-item" onclick="location.href='my.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cityData = {
+            '广东省': {
+                '广州市': ['天河区', '越秀区', '海珠区', '番禺区', '白云区', '荔湾区'],
+                '深圳市': ['南山区', '福田区', '罗湖区', '宝安区', '龙岗区', '龙华区'],
+                '佛山市': ['禅城区', '南海区', '顺德区', '三水区'],
+                '东莞市': ['南城区', '东城区', '长安镇', '虎门镇'],
+                '珠海市': ['香洲区', '金湾区', '斗门区'],
+                '中山市': ['石岐区', '东区', '西区', '火炬开发区']
+            },
+            '北京市': {
+                '北京市': ['朝阳区', '海淀区', '东城区', '西城区', '丰台区', '通州区', '大兴区']
+            },
+            '上海市': {
+                '上海市': ['浦东新区', '黄浦区', '静安区', '徐汇区', '长宁区', '普陀区', '杨浦区']
+            },
+            '浙江省': {
+                '杭州市': ['西湖区', '滨江区', '余杭区', '萧山区', '拱墅区'],
+                '宁波市': ['江北区', '鄞州区', '海曙区', '镇海区'],
+                '温州市': ['鹿城区', '龙湾区', '瓯海区'],
+                '嘉兴市': ['南湖区', '秀洲区']
+            },
+            '江苏省': {
+                '南京市': ['玄武区', '秦淮区', '建邺区', '鼓楼区', '江宁区'],
+                '苏州市': ['姑苏区', '吴中区', '相城区', '工业园区', '高新区'],
+                '无锡市': ['滨湖区', '梁溪区', '新吴区']
+            },
+            '四川省': {
+                '成都市': ['锦江区', '青羊区', '金牛区', '武侯区', '成华区', '高新区', '天府新区'],
+                '绵阳市': ['涪城区', '游仙区', '安州区']
+            },
+            '湖北省': {
+                '武汉市': ['江汉区', '江岸区', '武昌区', '洪山区', '汉阳区', '青山区'],
+                '宜昌市': ['西陵区', '伍家岗区', '点军区']
+            },
+            '湖南省': {
+                '长沙市': ['岳麓区', '芙蓉区', '天心区', '开福区', '雨花区'],
+                '株洲市': ['天元区', '芦淞区', '石峰区']
+            }
+        };
+
+        let selectedProvince = '';
+        let selectedCity = '';
+        let selectedDistrict = '';
+
+        function renderProvinces() {
+            const cityList = document.getElementById('cityList');
+            cityList.innerHTML = '';
+            Object.keys(cityData).forEach(province => {
+                const div = document.createElement('div');
+                div.className = 'city-item';
+                div.innerHTML = province + ' <span class="check-icon">✓</span>';
+                div.onclick = () => selectProvince(province);
+                cityList.appendChild(div);
+            });
+        }
+
+        function toggleFavorite(btn, event) {
+            event.stopPropagation();
+            btn.classList.toggle('active');
+        }
+
+        function initSlider(sliderId, counterId, dotsId) {
+            const slider = document.getElementById(sliderId);
+            const counter = document.getElementById(counterId);
+            const dotsContainer = document.getElementById(dotsId);
+            const images = slider.querySelectorAll('img');
+            const dots = dotsContainer.querySelectorAll('.dot');
+            let currentIndex = 0;
+            let startX = 0;
+            let isDragging = false;
+
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+                counter.textContent = `${currentIndex + 1}/${images.length}`;
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateSlider();
+            }
+
+            slider.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+            });
+
+            slider.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const diff = e.touches[0].clientX - startX;
+                if (Math.abs(diff) > 50) {
+                    if (diff < 0) {
+                        nextSlide();
+                    } else {
+                        currentIndex = (currentIndex - 1 + images.length) % images.length;
+                        updateSlider();
+                    }
+                    isDragging = false;
+                }
+            });
+
+            slider.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            slider.addEventListener('mousedown', (e) => {
+                startX = e.clientX;
+                isDragging = true;
+            });
+
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const diff = e.clientX - startX;
+                if (Math.abs(diff) > 50) {
+                    if (diff < 0) {
+                        nextSlide();
+                    } else {
+                        currentIndex = (currentIndex - 1 + images.length) % images.length;
+                        updateSlider();
+                    }
+                    isDragging = false;
+                }
+            });
+
+            slider.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            slider.addEventListener('mouseleave', () => {
+                isDragging = false;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initSlider('slider1', 'counter1', 'dots1');
+            initSlider('slider2', 'counter2', 'dots2');
+            initSlider('slider3', 'counter3', 'dots3');
+        });
+
+        function selectProvince(province) {
+            selectedProvince = province;
+            selectedCity = '';
+            selectedDistrict = '';
+            
+            document.querySelectorAll('.city-tab')[0].textContent = province;
+            document.querySelectorAll('.city-tab')[1].textContent = '请选择';
+            document.querySelectorAll('.city-tab')[1].classList.add('active');
+            document.querySelectorAll('.city-tab')[0].classList.remove('active');
+            document.querySelectorAll('.city-tab')[2].textContent = '';
+            document.querySelectorAll('.city-tab')[2].classList.remove('active');
+            
+            renderCities(province);
+        }
+
+        function renderCities(province) {
+            const cityList = document.getElementById('cityList');
+            cityList.innerHTML = '';
+            Object.keys(cityData[province]).forEach(city => {
+                const div = document.createElement('div');
+                div.className = 'city-item';
+                div.innerHTML = city + ' <span class="check-icon">✓</span>';
+                div.onclick = () => selectCity(city);
+                cityList.appendChild(div);
+            });
+        }
+
+        function selectCity(city) {
+            selectedCity = city;
+            selectedDistrict = '';
+            
+            document.querySelectorAll('.city-tab')[1].textContent = city;
+            document.querySelectorAll('.city-tab')[2].textContent = '请选择';
+            document.querySelectorAll('.city-tab')[2].classList.add('active');
+            document.querySelectorAll('.city-tab')[1].classList.remove('active');
+            
+            renderDistricts(selectedProvince, city);
+        }
+
+        function renderDistricts(province, city) {
+            const cityList = document.getElementById('cityList');
+            cityList.innerHTML = '';
+            cityData[province][city].forEach(district => {
+                const div = document.createElement('div');
+                div.className = 'city-item';
+                div.innerHTML = district + ' <span class="check-icon">✓</span>';
+                div.onclick = () => selectDistrict(district);
+                cityList.appendChild(div);
+            });
+        }
+
+        function selectDistrict(district) {
+            selectedDistrict = district;
+            
+            document.querySelectorAll('.city-tab')[2].textContent = district;
+            document.querySelectorAll('.city-tab')[2].classList.add('active');
+            
+            document.getElementById('currentCity').textContent = selectedProvince + ' ' + selectedCity + ' ' + selectedDistrict;
+            toggleCitySelector();
+        }
+
+        function switchTab(level) {
+            const tabs = document.querySelectorAll('.city-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            if (level === 'province') {
+                tabs[0].classList.add('active');
+                renderProvinces();
+            } else if (level === 'city') {
+                if (selectedProvince) {
+                    tabs[1].classList.add('active');
+                    renderCities(selectedProvince);
+                }
+            } else if (level === 'district') {
+                if (selectedCity) {
+                    tabs[2].classList.add('active');
+                    renderDistricts(selectedProvince, selectedCity);
+                }
+            }
+        }
+
+        function toggleCitySelector() {
+            document.getElementById('citySelector').classList.toggle('show');
+            document.getElementById('backdrop').classList.toggle('show');
+            if (document.getElementById('citySelector').classList.contains('show')) {
+                selectedProvince = '';
+                selectedCity = '';
+                selectedDistrict = '';
+                document.querySelectorAll('.city-tab')[0].textContent = '请选择';
+                document.querySelectorAll('.city-tab')[1].textContent = '';
+                document.querySelectorAll('.city-tab')[2].textContent = '';
+                document.querySelectorAll('.city-tab')[0].classList.add('active');
+                document.querySelectorAll('.city-tab')[1].classList.remove('active');
+                document.querySelectorAll('.city-tab')[2].classList.remove('active');
+                renderProvinces();
+            }
+        }
+
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                if (this.classList.contains('active')) {
+                    this.classList.remove('active');
+                } else {
+                    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

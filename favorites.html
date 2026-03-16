@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的收藏</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <button class="location-btn" onclick="location.href='index.html'" style="padding: 8px 14px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                返回
+            </button>
+            <h2 style="font-size: 18px; font-weight: 600; color: var(--text-dark);">我的收藏</h2>
+            <button class="location-btn" style="padding: 8px 14px; opacity: 0;">
+                <span>编辑</span>
+            </button>
+        </div>
+
+        <div class="message-list page-content" id="favoritesList">
+            <div class="message-item" onclick="location.href='profile.html'">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" class="avatar" alt="头像">
+                <div class="message-content">
+                    <div class="message-header">
+                        <span class="message-name">优雅女孩</span>
+                        <span class="message-time">今天</span>
+                    </div>
+                    <div class="message-preview">28岁 · 165cm · 本科 · 设计师</div>
+                    <div class="profile-tags" style="margin-top: 6px;">
+                        <span class="tag">温柔稳重</span>
+                        <span class="tag">热爱生活</span>
+                    </div>
+                </div>
+                <button class="favorite-btn active" onclick="removeFavorite(this, event)" style="position: relative; top: 0; right: 0;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="message-item" onclick="location.href='profile.html'">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="avatar" alt="头像">
+                <div class="message-content">
+                    <div class="message-header">
+                        <span class="message-name">知性美女</span>
+                        <span class="message-time">昨天</span>
+                    </div>
+                    <div class="message-preview">26岁 · 162cm · 硕士 · 教师</div>
+                    <div class="profile-tags" style="margin-top: 6px;">
+                        <span class="tag">善良真诚</span>
+                        <span class="tag">喜欢旅行</span>
+                    </div>
+                </div>
+                <button class="favorite-btn active" onclick="removeFavorite(this, event)" style="position: relative; top: 0; right: 0;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="message-item" onclick="location.href='profile.html'">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100" class="avatar" alt="头像">
+                <div class="message-content">
+                    <div class="message-header">
+                        <span class="message-name">甜美可人</span>
+                        <span class="message-time">3天前</span>
+                    </div>
+                    <div class="message-preview">25岁 · 160cm · 本科 · 会计</div>
+                    <div class="profile-tags" style="margin-top: 6px;">
+                        <span class="tag">活泼开朗</span>
+                        <span class="tag">热爱美食</span>
+                    </div>
+                </div>
+                <button class="favorite-btn active" onclick="removeFavorite(this, event)" style="position: relative; top: 0; right: 0;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+            </div>
+            <p class="empty-text">还没有收藏哦～</p>
+            <p class="empty-text" style="margin-top: 8px; font-size: 13px;">去首页看看有没有心动的ta</p>
+            <button class="btn btn-secondary" style="margin-top: 20px; max-width: 160px;" onclick="location.href='index.html'">
+                去首页看看
+            </button>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="location.href='index.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>首页</span>
+            </div>
+            <div class="nav-item" onclick="location.href='messages.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>消息</span>
+            </div>
+            <div class="nav-item" onclick="location.href='invitation.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span>邀约</span>
+            </div>
+            <div class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>收藏</span>
+            </div>
+            <div class="nav-item" onclick="location.href='my.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function removeFavorite(btn, event) {
+            event.stopPropagation();
+            const item = btn.closest('.message-item');
+            item.style.animation = 'fadeOut 0.3s ease forwards';
+            setTimeout(() => {
+                item.remove();
+                checkEmpty();
+            }, 300);
+        }
+
+        function checkEmpty() {
+            const list = document.getElementById('favoritesList');
+            const emptyState = document.getElementById('emptyState');
+            if (list.children.length === 0) {
+                list.style.display = 'none';
+                emptyState.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
